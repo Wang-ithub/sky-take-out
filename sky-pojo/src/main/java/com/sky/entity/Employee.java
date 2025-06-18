@@ -10,7 +10,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 @Data
-@Builder
+@Builder//建造者模式
 @NoArgsConstructor
 @AllArgsConstructor
 public class Employee implements Serializable {
