@@ -22,7 +22,7 @@
             <if test="idNumber!= null and idNumber!= ''">id_number = #{idNumber},</if>
             <if test="phone!= null and phone!= ''">phone = #{phone},</if>
             <if test="status!= null">status = #{status},</if>
-            <if test="updateTime!= null and updateTime!= ''">update_time = #{updateTime},</if>
+            <if test="updateTime!= null">update_time = #{updateTime},</if>
             <if test="updateUser!= null and updateUser!= ''">update_user = #{updateUser}</if>
         </set>
         where id =#{id}
