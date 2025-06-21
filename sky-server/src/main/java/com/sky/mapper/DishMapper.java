@@ -2,8 +2,11 @@ package com.sky.mapper;
 
 import com.github.pagehelper.Page;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 @Mapper
 public interface DishMapper {
@@ -21,4 +24,18 @@ public interface DishMapper {
      * @param dishPageQueryDTO
      */
     Page pageQuery(DishPageQueryDTO dishPageQueryDTO);
+
+    /**
+     * 根据id查询菜品是否为起售中
+     * @param id
+     * @return
+     */
+    @Select("select * from dish where id = #{id}")
+    Dish selectByIds(Long id);
+
+    /**
+     * 根据id批量删除菜品
+     * @param ids
+     */
+    void delectByIds(List<Long> ids);
 }
