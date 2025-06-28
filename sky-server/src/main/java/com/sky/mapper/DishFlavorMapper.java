@@ -3,6 +3,7 @@ package com.sky.mapper;
 import com.github.pagehelper.Page;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.entity.DishFlavor;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -17,4 +18,10 @@ public interface DishFlavorMapper {
      * @param ids
      */
     void delectByDishIds(List<Long> ids);
+
+    /**\
+     * 增加菜品口味
+     * @param flavors
+     */
+    void insertBatch(List<DishFlavor> flavors);
 }

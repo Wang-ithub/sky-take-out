@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.result.PageResult;
 
@@ -18,4 +19,10 @@ public interface DishService {
      * @param ids
      */
     void delectByIds(List<Long> ids);
+
+    /**
+     * 新增菜品，同时保存对应的口味数据
+     * @param dishDTO
+     */
+    void saveWithFlavor(DishDTO dishDTO);
 }

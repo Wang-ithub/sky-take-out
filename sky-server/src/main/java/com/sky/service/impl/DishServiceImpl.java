@@ -2,18 +2,23 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.annotation.AutoFill;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
+import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
+import com.sky.entity.DishFlavor;
 import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
 import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -71,13 +76,32 @@ public class DishServiceImpl implements DishService {
 //                throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
 //            }
 //        }
-
-
         //删除菜品
         dishMapper.delectByIds(ids);
-
         //菜品关联的口味也删除
         dishFlavorMapper.delectByDishIds(ids);
+    }
 
+    /**
+     * 新增菜品，同时保存对应的口味数据
+     */
+    @Override
+    @Transactional
+    public void saveWithFlavor(DishDTO dishDTO) {
+        //保存菜品的基本信息到菜品表dish
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO,dish);
+        //新增菜品
+        dishMapper.insert(dish);
+        //获取菜品id
+        Long dishId = dish.getId();
+        //保存菜品对应的口味数据到菜品口味表dish_flavor
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        if(flavors!=null&&flavors.size()>0){
+            for (DishFlavor flavor : flavors) {
+                flavor.setDishId(dishId);
+            }
+            dishFlavorMapper.insertBatch(flavors);
+        }
     }
 }

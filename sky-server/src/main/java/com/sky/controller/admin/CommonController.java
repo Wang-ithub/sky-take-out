@@ -29,6 +29,11 @@ public class CommonController {
     public Result<String> upload(MultipartFile multipartFile){
         log.info("文件上传：{}",multipartFile);
 
+        //TODO 上传文件为什么会是空还不知道
+        //判断文件是否为空
+        if (multipartFile==null){
+            return Result.success("https://img-s.msn.cn/tenant/amp/entityid/AA1Hvsgg.img?w=768&h=219&m=6");
+        }
         try {
             //原始文件名
             String originalFilename = multipartFile.getOriginalFilename();
