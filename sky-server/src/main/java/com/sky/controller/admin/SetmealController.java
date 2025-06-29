@@ -42,4 +42,25 @@ public class SetmealController {
         SetmealVO setmealVO = setmealService.getById(id);
         return Result.success(setmealVO);
     }
+
+    /**
+     * 修改套餐
+     */
+    @PutMapping
+    @ApiOperation("修改套餐")
+    public Result<SetmealDTO> update(@RequestBody SetmealDTO setmealDTO) {
+        log.info("修改套餐：{}", setmealDTO);
+        setmealService.update(setmealDTO);
+        return Result.success();
+    }
+
+    /**
+     * 添加套餐
+     */
+    public Result<SetmealDTO> add(@RequestBody SetmealDTO setmealDTO) {
+        log.info("添加套餐：{}", setmealDTO);
+        setmealService.add(setmealDTO);
+        return Result.success();
+    }
+
 }

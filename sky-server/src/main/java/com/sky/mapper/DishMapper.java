@@ -56,4 +56,11 @@ public interface DishMapper {
     @AutoFill(value = OperationType.UPDATE)
     @Update("update dish set name = #{name},category_id = #{categoryId},price = #{price},image = #{image},description = #{description},status = #{status} where id = #{id}")
     void update(Dish dish);
+
+    /**
+     * 动态条件查询菜品
+     * @param dish
+     * @return
+     */
+    List<Dish> list(Dish dish);
 }

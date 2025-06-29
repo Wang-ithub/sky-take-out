@@ -19,4 +19,16 @@ public interface SetmealService {
      * @return
      */
     SetmealVO getById(Integer id);
+
+    /**
+     * 修改套餐
+     * @param setmealDTO
+     */
+    void update(SetmealDTO setmealDTO);
+
+    /**
+     * 添加套餐
+     * @param setmealDTO
+     */
+    void add(SetmealDTO setmealDTO);
 }
