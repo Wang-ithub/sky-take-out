@@ -27,17 +27,17 @@ public class SetmealServiceImpl implements SetmealService {
     private SetmealDishMapper setmealDishMapper;
 
     /**
-     * 分页查询套餐
+     * 分页查询
      * @param setmealPageQueryDTO
      * @return
      */
-    @Override
     public PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
-        //开始分页查询
-        PageHelper.startPage(setmealPageQueryDTO.getPage(), setmealPageQueryDTO.getPageSize());
-        //查询套餐
+        int pageNum = setmealPageQueryDTO.getPage();
+        int pageSize = setmealPageQueryDTO.getPageSize();
+
+        PageHelper.startPage(pageNum, pageSize);
         Page<SetmealVO> page = setmealMapper.pageQuery(setmealPageQueryDTO);
-        return new PageResult(page.getTotal(),page.getResult());
+        return new PageResult(page.getTotal(), page.getResult());
     }
 
     /**
