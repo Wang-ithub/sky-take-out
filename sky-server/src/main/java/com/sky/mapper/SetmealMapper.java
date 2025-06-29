@@ -31,13 +31,6 @@ public interface SetmealMapper {
     Page<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 
     /**
-     * 根据id查询套餐
-     * @param id
-     * @return
-     */
-    Setmeal getById(Long id);
-
-    /**
      * 根据套餐id查询套餐对应的菜品
      * @param id
      * @return
@@ -50,13 +43,6 @@ public interface SetmealMapper {
      * @param setmeal
      */
     void update(Setmeal setmeal);
-
-    /**
-     * 删除套餐对应的菜品
-     * @param id
-     */
-    @Delete("delete from setmeal_dish where setmeal_id = #{id}")
-    void deleteSetmealDish(Long id);
 
     /**
      * 修改套餐对应的菜品
@@ -72,4 +58,19 @@ public interface SetmealMapper {
      */
     @AutoFill(OperationType.INSERT)
     void insert(Setmeal setmeal);
+
+    /**
+     * 根据id查询套餐
+     * @param id
+     * @return
+     */
+    @Select("select * from setmeal where id = #{id}")
+    Setmeal getById(Long id);
+
+    /**
+     * 根据id删除套餐
+     * @param setmealId
+     */
+    @Delete("delete from setmeal where id = #{id}")
+    void deleteById(Long setmealId);
 }
