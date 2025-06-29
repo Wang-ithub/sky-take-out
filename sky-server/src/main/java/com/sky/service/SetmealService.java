@@ -13,13 +13,12 @@ public interface SetmealService {
      */
     PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 
-
     /**
-     * 根据id查询套餐
+     * 根据id查询套餐和关联的菜品数据
      * @param id
      * @return
      */
-    SetmealVO getById(Integer id);
+    SetmealVO getByIdWithDish(Long id);
 
     /**
      * 修改套餐

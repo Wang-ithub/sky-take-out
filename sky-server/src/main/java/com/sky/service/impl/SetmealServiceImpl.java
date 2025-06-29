@@ -40,40 +40,48 @@ public class SetmealServiceImpl implements SetmealService {
         return new PageResult(page.getTotal(),page.getResult());
     }
 
-
     /**
-     * 根据id查询套餐
+     * 根据id查询套餐和套餐菜品关系
      *
+     * @param id
+     * @return
      */
-    @Override
-    @Transactional
-    public SetmealVO getById(Integer id) {
-        //查询套餐
-        SetmealVO setmealVO = setmealMapper.getByid(id);
-        //查询套餐对应的菜品
-        List<SetmealDish> setmealDishes = setmealMapper.getsetmealwithdish(id);
-        //将菜品放入套餐中
+    public SetmealVO getByIdWithDish(Long id) {
+        Setmeal setmeal = setmealMapper.getById(id);
+        List<SetmealDish> setmealDishes = setmealDishMapper.getBySetmealId(id);
+
+        SetmealVO setmealVO = new SetmealVO();
+        BeanUtils.copyProperties(setmeal, setmealVO);
         setmealVO.setSetmealDishes(setmealDishes);
+
         return setmealVO;
     }
 
     /**
      * 修改套餐
+     *
+     * @param setmealDTO
      */
     @Transactional
-    @Override
     public void update(SetmealDTO setmealDTO) {
-        //修改套餐
-        setmealMapper.update(setmealDTO);
-        //删除套餐对应的菜品
-        setmealMapper.deleteSetmealDish(setmealDTO.getId());
-        //修改套餐对应的菜品
+        Setmeal setmeal = new Setmeal();
+        BeanUtils.copyProperties(setmealDTO, setmeal);
+
+        //1、修改套餐表，执行update
+        setmealMapper.update(setmeal);
+
+        //套餐id
+        Long setmealId = setmealDTO.getId();
+
+        //2、删除套餐和菜品的关联关系，操作setmeal_dish表，执行delete
+        setmealDishMapper.deleteBySetmealId(setmealId);
+
         List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
-        if(setmealDishes != null){
-            for (SetmealDish setmealDish : setmealDishes) {
-                setmealMapper.addSetmealDish(setmealDish);
-            }
-        }
+        setmealDishes.forEach(setmealDish -> {
+            setmealDish.setSetmealId(setmealId);
+        });
+        //3、重新插入套餐和菜品的关联关系，操作setmeal_dish表，执行insert
+        setmealDishMapper.insertBatch(setmealDishes);
     }
 
     /**

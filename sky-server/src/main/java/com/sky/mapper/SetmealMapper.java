@@ -35,7 +35,7 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
-    SetmealVO getByid(Integer id);
+    Setmeal getById(Long id);
 
     /**
      * 根据套餐id查询套餐对应的菜品
@@ -47,9 +47,9 @@ public interface SetmealMapper {
 
     /**
      * 修改套餐
-     * @param setmealDTO
+     * @param setmeal
      */
-    void update(SetmealDTO setmealDTO);
+    void update(Setmeal setmeal);
 
     /**
      * 删除套餐对应的菜品
