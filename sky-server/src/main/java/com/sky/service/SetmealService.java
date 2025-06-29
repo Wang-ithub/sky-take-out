@@ -13,6 +13,7 @@ public interface SetmealService {
      */
     PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 
+
     /**
      * 根据id查询套餐
      * @param id
@@ -27,8 +28,8 @@ public interface SetmealService {
     void update(SetmealDTO setmealDTO);
 
     /**
-     * 添加套餐
+     * 新增套餐，同时需要保存套餐和菜品的关联关系
      * @param setmealDTO
      */
-    void add(SetmealDTO setmealDTO);
+    void saveWithDish(SetmealDTO setmealDTO);
 }

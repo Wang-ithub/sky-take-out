@@ -6,6 +6,7 @@ import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.entity.SetmealDish;
+import com.sky.mapper.SetmealDishMapper;
 import com.sky.mapper.SetmealMapper;
 import com.sky.result.PageResult;
 import com.sky.service.SetmealService;
@@ -22,6 +23,8 @@ public class SetmealServiceImpl implements SetmealService {
 
     @Autowired
     private SetmealMapper setmealMapper;
+    @Autowired
+    private SetmealDishMapper setmealDishMapper;
 
     /**
      * 分页查询套餐
@@ -36,6 +39,7 @@ public class SetmealServiceImpl implements SetmealService {
         Page<SetmealVO> page = setmealMapper.pageQuery(setmealPageQueryDTO);
         return new PageResult(page.getTotal(),page.getResult());
     }
+
 
     /**
      * 根据id查询套餐
@@ -73,20 +77,22 @@ public class SetmealServiceImpl implements SetmealService {
     }
 
     /**
-     * 添加套餐
+     * 新增套餐，同时需要保存套餐和菜品的关联关系
+     * @param setmealDTO
      */
-    @Override
-    public void add(SetmealDTO setmealDTO) {
+    @Transactional
+    public void saveWithDish(SetmealDTO setmealDTO) {
         Setmeal setmeal = new Setmeal();
         BeanUtils.copyProperties(setmealDTO, setmeal);
-        //添加套餐
-        setmealMapper.add(setmeal);
-        //添加套餐对应的菜品
+        //向套餐表插入数据
+        setmealMapper.insert(setmeal);
+        //获取生成的套餐id
+        Long setmealId = setmeal.getId();
         List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
-        if(setmealDishes != null){
-            for (SetmealDish setmealDish : setmealDishes) {
-                setmealMapper.addSetmealDish(setmealDish);
-            }
-        }
+        setmealDishes.forEach(setmealDish -> {
+            setmealDish.setSetmealId(setmealId);
+        });
+        //保存套餐和菜品的关联关系
+        setmealDishMapper.insertBatch(setmealDishes);
     }
 }

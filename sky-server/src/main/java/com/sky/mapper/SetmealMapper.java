@@ -67,10 +67,9 @@ public interface SetmealMapper {
     void addSetmealDish(SetmealDish setmealDish);
 
     /**
-     * 添加套餐
+     * 新增套餐
      * @param setmeal
      */
-    @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into setmeal (category_id, name, price, description, image) values (#{categoryId}, #{name}, #{price}, #{description}, #{image})")
-    void add(Setmeal setmeal);
+    @AutoFill(OperationType.INSERT)
+    void insert(Setmeal setmeal);
 }

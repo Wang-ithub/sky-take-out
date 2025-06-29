@@ -22,12 +22,13 @@ public class SetmealController {
     private SetmealService setmealService;
 
     /**
-     * 分页查询套餐
+     * 分页查询
+     * @param setmealPageQueryDTO
+     * @return
      */
     @GetMapping("/page")
-    @ApiOperation("分页查询套餐")
+    @ApiOperation("分页查询")
     public Result<PageResult> page(SetmealPageQueryDTO setmealPageQueryDTO) {
-        log.info("分页查询套餐：{}", setmealPageQueryDTO);
         PageResult pageResult = setmealService.pageQuery(setmealPageQueryDTO);
         return Result.success(pageResult);
     }
@@ -55,12 +56,16 @@ public class SetmealController {
     }
 
     /**
-     * 添加套餐
+     * 新增套餐
+     * @param setmealDTO
+     * @return
      */
-    public Result<SetmealDTO> add(@RequestBody SetmealDTO setmealDTO) {
-        log.info("添加套餐：{}", setmealDTO);
-        setmealService.add(setmealDTO);
+    @PostMapping
+    @ApiOperation("新增套餐")
+    public Result save(@RequestBody SetmealDTO setmealDTO) {
+        setmealService.saveWithDish(setmealDTO);
         return Result.success();
     }
+
 
 }
