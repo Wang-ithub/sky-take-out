@@ -42,6 +42,7 @@ public interface SetmealMapper {
      * 修改套餐
      * @param setmeal
      */
+    @AutoFill(value = OperationType.UPDATE)
     void update(Setmeal setmeal);
 
     /**
@@ -73,4 +74,12 @@ public interface SetmealMapper {
      */
     @Delete("delete from setmeal where id = #{id}")
     void deleteById(Long setmealId);
+
+    /**
+     * 起售禁售
+     * @param status
+     * @param id
+     */
+    @Update("update setmeal set status = #{status} where id = #{id}")
+    void updateStatus(Integer status, Integer id);
 }

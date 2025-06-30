@@ -54,7 +54,6 @@ public interface DishMapper {
      * @param dish
      */
     @AutoFill(value = OperationType.UPDATE)
-    @Update("update dish set name = #{name},category_id = #{categoryId},price = #{price},image = #{image},description = #{description},status = #{status} where id = #{id}")
     void update(Dish dish);
 
     /**
@@ -63,4 +62,12 @@ public interface DishMapper {
      * @return
      */
     List<Dish> list(Dish dish);
+
+    /**
+     * 根据id查询套餐内菜品
+     * @param setmealId
+     * @return
+     */
+    @Select("select d.* from dish d left join setmeal_dish sd on d.id = sd.dish_id where sd.setmeal_id = #{setmealId}")
+    List<Dish> getBySetmealId(Integer setmealId);
 }

@@ -94,5 +94,11 @@ public class DishController {
         return Result.success(list);
     }
 
-    //TODO 起售禁售
+    @PostMapping("/status/{status}")
+    @ApiOperation("起售禁售")
+    public Result startOrStop(@PathVariable Integer status,Long id){
+        log.info("起售禁售:{}",status);
+        dishService.startOrStop(status,id);
+        return Result.success();
+    }
 }
