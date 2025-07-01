@@ -31,27 +31,11 @@ public interface SetmealMapper {
     Page<SetmealVO> pageQuery(SetmealPageQueryDTO setmealPageQueryDTO);
 
     /**
-     * 根据套餐id查询套餐对应的菜品
-     * @param id
-     * @return
-     */
-    @Select("select * from setmeal_dish where setmeal_id = #{id}")
-    List<SetmealDish> getsetmealwithdish(Integer id);
-
-    /**
      * 修改套餐
      * @param setmeal
      */
     @AutoFill(value = OperationType.UPDATE)
     void update(Setmeal setmeal);
-
-    /**
-     * 修改套餐对应的菜品
-     * @param setmealDish
-     */
-    @AutoFill(value = OperationType.INSERT)
-    @Insert("insert into setmeal_dish (setmeal_id, dish_id, name, price, copies) values (#{setmealId}, #{dishId}, #{name}, #{price}, #{copies})")
-    void addSetmealDish(SetmealDish setmealDish);
 
     /**
      * 新增套餐
@@ -65,6 +49,7 @@ public interface SetmealMapper {
      * @param id
      * @return
      */
+    //TODO 优化
     @Select("select * from setmeal where id = #{id}")
     Setmeal getById(Long id);
 
