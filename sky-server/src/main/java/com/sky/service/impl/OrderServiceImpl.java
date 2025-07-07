@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.OrdersConfirmDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
@@ -249,9 +250,21 @@ public class OrderServiceImpl implements OrderService {
         Integer deliveryInProgress = orderMapper.statistics(Orders.DELIVERY_IN_PROGRESS);
         //构建OrderStatisticsVO并返回
         return OrderStatisticsVO.builder()
-               .toBeConfirmed(toBeConfirmed)
-               .confirmed(confirmed)
-               .deliveryInProgress(deliveryInProgress)
-               .build();
+                .toBeConfirmed(toBeConfirmed)
+                .confirmed(confirmed)
+                .deliveryInProgress(deliveryInProgress)
+                .build();
+    }
+
+    /**
+     * 接单
+     */
+    @Override
+    public void confirmOrder(OrdersConfirmDTO ordersConfirmDTO) {
+        Orders order = Orders.builder()
+                .id(ordersConfirmDTO.getId())
+                .status(Orders.CONFIRMED)
+                .build();
+        orderMapper.update(order);
     }
 }
