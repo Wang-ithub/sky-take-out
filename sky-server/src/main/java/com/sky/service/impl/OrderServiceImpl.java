@@ -6,6 +6,7 @@ import com.sky.constant.MessageConstant;
 import com.sky.context.BaseContext;
 import com.sky.dto.OrdersConfirmDTO;
 import com.sky.dto.OrdersPageQueryDTO;
+import com.sky.dto.OrdersRejectionDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.entity.AddressBook;
 import com.sky.entity.OrderDetail;
@@ -266,5 +267,25 @@ public class OrderServiceImpl implements OrderService {
                 .status(Orders.CONFIRMED)
                 .build();
         orderMapper.update(order);
+    }
+
+    /**
+     * 拒单
+     */
+    @Override
+    public void rejectionOrder(OrdersRejectionDTO ordersRejectionDTO) {
+        //判断订单是否处于待接单状态TO_BE_CONFIRMED
+        Orders order = orderMapper.getOrderById(ordersRejectionDTO.getId());
+        if(Orders.TO_BE_CONFIRMED != order.getStatus()) {
+            //不是 抛出异常
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        //是 修改订单状态为已取消CANCELLED 并指定拒单原因
+        order.setStatus(Orders.CANCELLED);
+        order.setCancelReason(ordersRejectionDTO.getRejectionReason());
+        orderMapper.update(order);
+
+        //TODO 拒单时若用户完成了支付，需要调用微信接口进行退款
     }
 }
