@@ -3,6 +3,7 @@ package com.sky.service;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderSubmitVO;
+import com.sky.vo.OrderVO;
 
 public interface OrderService {
     /**
@@ -20,4 +21,11 @@ public interface OrderService {
      * @param id
      */
     void repetition(Long id);
+
+    /**
+     * 获取订单详情
+     * @param id
+     * @return
+     */
+    OrderVO getOrderDetailById(Long id);
 }

@@ -163,4 +163,21 @@ public class OrderServiceImpl implements OrderService {
         //最后插入购物车数据
         shoppingCartMapper.insertBatch(shoppingCartList);
     }
+
+    /**
+     * 获取订单详情
+     */
+    @Override
+    public OrderVO getOrderDetailById(Long id) {
+        //根据订单id查询订单数据
+        Orders orders = orderMapper.getOrderDetailById(id);
+        //根据订单id查询对应的订单明细
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+        //组装OrderVO并返回
+        OrderVO orderVO = new OrderVO();
+        BeanUtils.copyProperties(orders,orderVO);
+        orderVO.setOrderDetailList(orderDetailList);
+
+        return orderVO;
+    }
 }
