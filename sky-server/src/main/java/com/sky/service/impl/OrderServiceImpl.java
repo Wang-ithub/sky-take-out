@@ -11,6 +11,7 @@ import com.sky.entity.OrderDetail;
 import com.sky.entity.Orders;
 import com.sky.entity.ShoppingCart;
 import com.sky.exception.AddressBookBusinessException;
+import com.sky.exception.OrderBusinessException;
 import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.mapper.AddressBookMapper;
 import com.sky.mapper.OrderDetailMapper;
@@ -170,7 +171,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public OrderVO getOrderDetailById(Long id) {
         //根据订单id查询订单数据
-        Orders orders = orderMapper.getOrderDetailById(id);
+        Orders orders = orderMapper.getOrderById(id);
         //根据订单id查询对应的订单明细
         List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
         //组装OrderVO并返回
@@ -179,5 +180,31 @@ public class OrderServiceImpl implements OrderService {
         orderVO.setOrderDetailList(orderDetailList);
 
         return orderVO;
+    }
+
+    /**
+     * 取消订单
+     */
+    @Override
+    public void cancel(Long id) {
+        //根据订单id查询订单数据
+        Orders order = orderMapper.getOrderById(id);
+        //判断是否存在
+        if(order ==null){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        //判断订单目前处于什么状态，根据不同的状态做不同的处理
+        if(order.getStatus()>2){
+            //无法取消
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        if(order.getStatus() == Orders.TO_BE_CONFIRMED){
+            //TODO 调用微信接口进行退款
+        }
+        //更新订单数据
+        order.setCancelReason("用户取消");
+        order.setStatus(Orders.CANCELLED);
+        order.setCancelTime(LocalDateTime.now());
+        orderMapper.update(order);
     }
 }
