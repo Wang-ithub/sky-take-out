@@ -29,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class OrderServiceImpl implements OrderService {
@@ -148,16 +149,17 @@ public class OrderServiceImpl implements OrderService {
         //根据id查询订单详情
         List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
 
-        List<ShoppingCart> shoppingCartList = new ArrayList<>();
         Long userId = BaseContext.getCurrentId();
         //将订单明细转为购物车数据
-        for (OrderDetail orderDetail : orderDetailList) {
+        List<ShoppingCart> shoppingCartList = orderDetailList.stream().map(orderDetail -> {
             ShoppingCart shoppingCart = new ShoppingCart();
-            BeanUtils.copyProperties(orderDetail,shoppingCart);
+            //将原订单明细数据赋值给购物车数据
+            BeanUtils.copyProperties(orderDetail, shoppingCart);
             shoppingCart.setCreateTime(LocalDateTime.now());
             shoppingCart.setUserId(userId);
-            shoppingCartList.add(shoppingCart);
-        }
+            //处理完数据返回给流
+            return shoppingCart;
+        }).collect(Collectors.toList());
         //最后插入购物车数据
         shoppingCartMapper.insertBatch(shoppingCartList);
     }
