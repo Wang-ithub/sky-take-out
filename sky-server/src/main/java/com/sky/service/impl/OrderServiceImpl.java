@@ -316,4 +316,18 @@ public class OrderServiceImpl implements OrderService {
         order.setStatus(Orders.DELIVERY_IN_PROGRESS);
         orderMapper.update(order);
     }
+
+    /**
+     * 完成订单
+     */
+    @Override
+    public void completeOrder(Long id) {
+        //判断订单是否处于派送中DELIVERY_IN_PROGRESS
+        Orders order = orderMapper.getOrderById(id);
+        if(order != null && !Orders.DELIVERY_IN_PROGRESS.equals(order.getStatus())) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        order.setStatus(Orders.COMPLETED);
+        orderMapper.update(order);
+    }
 }
