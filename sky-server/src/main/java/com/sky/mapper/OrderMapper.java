@@ -42,4 +42,12 @@ public interface OrderMapper {
      * @return
      */
     Page<Orders> conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
+
+    /**
+     * 各个状态的订单数量统计
+     * @param status
+     * @return
+     */
+    @Select("select count(*) from orders where status = #{status}")
+    Integer statistics(Integer status);
 }

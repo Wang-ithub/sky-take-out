@@ -19,6 +19,7 @@ import com.sky.mapper.OrderMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.result.PageResult;
 import com.sky.service.OrderService;
+import com.sky.vo.OrderStatisticsVO;
 import com.sky.vo.OrderSubmitVO;
 import com.sky.vo.OrderVO;
 import org.springframework.beans.BeanUtils;
@@ -235,5 +236,22 @@ public class OrderServiceImpl implements OrderService {
         }
         //构建PageResult对象并返回
         return new PageResult(page.getTotal(), orderVOList);
+    }
+
+    /**
+     * 各个状态的订单数量统计
+     */
+    @Override
+    public OrderStatisticsVO statistics() {
+        //查表得到数据
+        Integer toBeConfirmed = orderMapper.statistics(Orders.TO_BE_CONFIRMED);
+        Integer confirmed = orderMapper.statistics(Orders.CONFIRMED);
+        Integer deliveryInProgress = orderMapper.statistics(Orders.DELIVERY_IN_PROGRESS);
+        //构建OrderStatisticsVO并返回
+        return OrderStatisticsVO.builder()
+               .toBeConfirmed(toBeConfirmed)
+               .confirmed(confirmed)
+               .deliveryInProgress(deliveryInProgress)
+               .build();
     }
 }
