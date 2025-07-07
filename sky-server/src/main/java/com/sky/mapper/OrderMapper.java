@@ -35,4 +35,11 @@ public interface OrderMapper {
      * @param order
      */
     void update(Orders order);
+
+    /**
+     * 条件查询订单数据
+     * @param ordersPageQueryDTO
+     * @return
+     */
+    Page<Orders> conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
 }

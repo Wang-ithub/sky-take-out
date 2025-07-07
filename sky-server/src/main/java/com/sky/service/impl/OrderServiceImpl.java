@@ -116,30 +116,28 @@ public class OrderServiceImpl implements OrderService {
      * 查询历史订单
      */
     @Override
-    public PageResult pageQuery(int pageNum,int pageSize,Integer status) {
+    public PageResult pageQuery(OrdersPageQueryDTO ordersPageQueryDTO) {
         //开始分页查询
-        PageHelper.startPage(pageNum, pageSize);
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
         //查询订单列表
-        OrdersPageQueryDTO ordersPageQueryDTO = new OrdersPageQueryDTO();
         ordersPageQueryDTO.setUserId(BaseContext.getCurrentId());
-        ordersPageQueryDTO.setStatus(status);
         Page<Orders> page = orderMapper.pageQuery(ordersPageQueryDTO);
 
         List<OrderVO> orderVOList = new ArrayList<>();
         //查询对应的订单明细
-        if (page != null && page.size() > 0){
+        if (page != null && page.size() > 0) {
             for (Orders orders : page) {
                 OrderVO orderVO = new OrderVO();
                 //根据订单id查询对应的订单明细
                 List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(orders.getId());
                 //组装OrderVO
-                BeanUtils.copyProperties(orders,orderVO);
+                BeanUtils.copyProperties(orders, orderVO);
                 orderVO.setOrderDetailList(orderDetailList);
                 orderVOList.add(orderVO);
             }
         }
         //构建PageResult对象并返回
-        return new PageResult(page.getTotal(),orderVOList);
+        return new PageResult(page.getTotal(), orderVOList);
     }
 
     /**
@@ -176,7 +174,7 @@ public class OrderServiceImpl implements OrderService {
         List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
         //组装OrderVO并返回
         OrderVO orderVO = new OrderVO();
-        BeanUtils.copyProperties(orders,orderVO);
+        BeanUtils.copyProperties(orders, orderVO);
         orderVO.setOrderDetailList(orderDetailList);
 
         return orderVO;
@@ -190,15 +188,15 @@ public class OrderServiceImpl implements OrderService {
         //根据订单id查询订单数据
         Orders order = orderMapper.getOrderById(id);
         //判断是否存在
-        if(order ==null){
+        if (order == null) {
             throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
         }
         //判断订单目前处于什么状态，根据不同的状态做不同的处理
-        if(order.getStatus()>2){
+        if (order.getStatus() > 2) {
             //无法取消
             throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
         }
-        if(order.getStatus() == Orders.TO_BE_CONFIRMED){
+        if (order.getStatus() == Orders.TO_BE_CONFIRMED) {
             //TODO 调用微信接口进行退款
         }
         //更新订单数据
@@ -206,5 +204,36 @@ public class OrderServiceImpl implements OrderService {
         order.setStatus(Orders.CANCELLED);
         order.setCancelTime(LocalDateTime.now());
         orderMapper.update(order);
+    }
+
+    /**
+     * 订单条件搜索
+     */
+    @Override
+    public PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO) {
+        //开始分页查询
+        PageHelper.startPage(ordersPageQueryDTO.getPage(), ordersPageQueryDTO.getPageSize());
+        //查询订单列表
+        Page<Orders> page = orderMapper.conditionSearch(ordersPageQueryDTO);
+
+        List<OrderVO> orderVOList = new ArrayList<>();
+        //查询对应的订单明细
+        if (page != null && page.size() > 0) {
+            orderVOList = page.stream().map(order -> {
+                OrderVO orderVO = new OrderVO();
+                List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(order.getId());
+                //拼凑orderDishes
+                String str = "";
+                for (OrderDetail orderDetail : orderDetailList) {
+                    str += orderDetail.getName() + ",";
+                }
+                //构建orderVO并返回
+                BeanUtils.copyProperties(order, orderVO);
+                orderVO.setOrderDishes(str);
+                return orderVO;
+            }).collect(Collectors.toList());
+        }
+        //构建PageResult对象并返回
+        return new PageResult(page.getTotal(), orderVOList);
     }
 }

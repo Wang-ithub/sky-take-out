@@ -42,8 +42,8 @@ public class OrderController {
      */
     @GetMapping("/historyOrders")
     @ApiOperation("历史订单查询")
-    public Result<PageResult> historyOrders(int page,int pageSize,Integer status){
-        PageResult pageResult = orderService.pageQuery(page, pageSize, status);
+    public Result<PageResult> historyOrders(OrdersPageQueryDTO ordersPageQueryDTO){
+        PageResult pageResult = orderService.pageQuery(ordersPageQueryDTO);
         return Result.success(pageResult);
     }
 
@@ -79,4 +79,5 @@ public class OrderController {
         orderService.cancel(id);
         return Result.success();
         }
+
 }

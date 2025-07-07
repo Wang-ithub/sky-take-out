@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
 import com.sky.vo.OrderSubmitVO;
@@ -14,7 +15,7 @@ public interface OrderService {
     /**
      * 查询历史订单
      */
-    PageResult pageQuery(int pageNum, int pageSize, Integer status);
+    PageResult pageQuery(OrdersPageQueryDTO ordersPageQueryDTO);
 
     /**
      * 再来一单
@@ -34,4 +35,9 @@ public interface OrderService {
      * @param id
      */
     void cancel(Long id);
+
+    /**
+     * 订单条件搜索
+     */
+    PageResult conditionSearch(OrdersPageQueryDTO ordersPageQueryDTO);
 }
