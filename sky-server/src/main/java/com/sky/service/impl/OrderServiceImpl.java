@@ -139,4 +139,26 @@ public class OrderServiceImpl implements OrderService {
         //构建PageResult对象并返回
         return new PageResult(page.getTotal(),orderVOList);
     }
+
+    /**
+     * 再来一单
+     */
+    @Override
+    public void repetition(Long id) {
+        //根据id查询订单详情
+        List<OrderDetail> orderDetailList = orderDetailMapper.getByOrderId(id);
+
+        List<ShoppingCart> shoppingCartList = new ArrayList<>();
+        Long userId = BaseContext.getCurrentId();
+        //将订单明细转为购物车数据
+        for (OrderDetail orderDetail : orderDetailList) {
+            ShoppingCart shoppingCart = new ShoppingCart();
+            BeanUtils.copyProperties(orderDetail,shoppingCart);
+            shoppingCart.setCreateTime(LocalDateTime.now());
+            shoppingCart.setUserId(userId);
+            shoppingCartList.add(shoppingCart);
+        }
+        //最后插入购物车数据
+        shoppingCartMapper.insertBatch(shoppingCartList);
+    }
 }

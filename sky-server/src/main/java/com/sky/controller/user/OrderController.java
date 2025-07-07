@@ -37,9 +37,19 @@ public class OrderController {
      */
     @GetMapping("/historyOrders")
     @ApiOperation("历史订单查询")
-    public Result<PageResult> historyOrders(int pageNum,int pageSize,Integer status){
-        log.info("历史订单查询:{}", pageNum, pageSize, status);
-        PageResult pageResult = orderService.pageQuery(pageNum, pageSize, status);
+    public Result<PageResult> historyOrders(int page,int pageSize,Integer status){
+        PageResult pageResult = orderService.pageQuery(page, pageSize, status);
         return Result.success(pageResult);
+    }
+
+    /**
+     * 再来一单
+     */
+    @PostMapping("/repetition/{id}")
+    @ApiOperation("再来一单")
+    public Result repetition(@PathVariable Long id){
+        log.info("再来一单:{}", id);
+        orderService.repetition(id);
+        return Result.success();
     }
 }

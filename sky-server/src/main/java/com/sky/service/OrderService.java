@@ -14,4 +14,10 @@ public interface OrderService {
      * 查询历史订单
      */
     PageResult pageQuery(int pageNum, int pageSize, Integer status);
+
+    /**
+     * 再来一单
+     * @param id
+     */
+    void repetition(Long id);
 }
