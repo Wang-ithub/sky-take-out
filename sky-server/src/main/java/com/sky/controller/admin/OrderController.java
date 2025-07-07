@@ -87,4 +87,16 @@ public class OrderController {
         orderService.cancelOrder(ordersCancelDTO);
         return Result.success();
     }
+
+    /**
+     * 订单派送
+     */
+    @PutMapping("/delivery/{id}")
+    @ApiOperation("订单派送")
+    public Result deliveryOrder(@PathVariable Long id) {
+        log.info("订单派送:{}", id);
+        orderService.deliveryOrder(id);
+        return Result.success();
+    }
+
 }

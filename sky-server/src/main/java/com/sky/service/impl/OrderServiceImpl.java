@@ -299,4 +299,21 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.update(orders);
         //TODO 取消订单时若用户完成了支付，需要调用微信接口进行退款
     }
+
+    /**
+     * 派送订单
+     */
+    @Override
+    public void deliveryOrder(Long id) {
+        //判断订单是否处于已接单CONFIRMED
+        Orders order = orderMapper.getOrderById(id);
+        if(Orders.CONFIRMED != order.getStatus()) {
+            //否 抛出异常
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+
+        //是 修改订单状态为派送中DELIVERY_IN_PROGRESS
+        order.setStatus(Orders.DELIVERY_IN_PROGRESS);
+        orderMapper.update(order);
+    }
 }
