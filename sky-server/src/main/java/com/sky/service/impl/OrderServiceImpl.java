@@ -347,4 +347,23 @@ public class OrderServiceImpl implements OrderService {
         order.setStatus(Orders.COMPLETED);
         orderMapper.update(order);
     }
+
+    /**
+     * 用户催单
+     */
+    @Override
+    public void reminder(Long id) {
+        //根据订单id查询订单数据
+        Orders order = orderMapper.getOrderById(id);
+        if(order == null){
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+        Map map =new HashMap();
+        map.put("type", 2);//1表示来单提醒，2表示客户催单
+        map.put("orderId", id);
+        map.put("content", order.getNumber());
+
+        String json = JSON.toJSONString(map);
+        webSocketServer.sendToAllClient(json);
+    }
 }

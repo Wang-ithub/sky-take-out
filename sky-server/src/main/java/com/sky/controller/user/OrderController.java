@@ -70,12 +70,13 @@ public class OrderController {
         return Result.success(new OrderPaymentVO());
     }
 */
+
     /**
      * 历史订单查询
      */
     @GetMapping("/historyOrders")
     @ApiOperation("历史订单查询")
-    public Result<PageResult> historyOrders(OrdersPageQueryDTO ordersPageQueryDTO){
+    public Result<PageResult> historyOrders(OrdersPageQueryDTO ordersPageQueryDTO) {
         PageResult pageResult = orderService.pageQuery(ordersPageQueryDTO);
         return Result.success(pageResult);
     }
@@ -85,7 +86,7 @@ public class OrderController {
      */
     @PostMapping("/repetition/{id}")
     @ApiOperation("再来一单")
-    public Result repetition(@PathVariable Long id){
+    public Result repetition(@PathVariable Long id) {
         log.info("再来一单:{}", id);
         orderService.repetition(id);
         return Result.success();
@@ -96,7 +97,7 @@ public class OrderController {
      */
     @GetMapping("/orderDetail/{id}")
     @ApiOperation("查询订单详情")
-    public Result<OrderVO> orderDetail(@PathVariable Long id){
+    public Result<OrderVO> orderDetail(@PathVariable Long id) {
         log.info("查询订单详情:{}", id);
         OrderVO orderVO = orderService.getOrderDetailById(id);
         return Result.success(orderVO);
@@ -107,10 +108,20 @@ public class OrderController {
      */
     @PutMapping("/cancel/{id}")
     @ApiOperation("取消订单")
-    public Result cancel(@PathVariable Long id){
+    public Result cancel(@PathVariable Long id) {
         log.info("取消订单:{}", id);
         orderService.cancel(id);
         return Result.success();
-        }
+    }
 
+    /**
+     * 客户催单
+     */
+    @GetMapping("/reminder/{id}")
+    @ApiOperation("客户催单")
+    public Result reminder(@PathVariable Long id) {
+        log.info("客户催单:{}", id);
+        orderService.reminder(id);
+        return Result.success();
+    }
 }
