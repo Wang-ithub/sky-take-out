@@ -92,13 +92,13 @@ public class ReportServiceImpl implements ReportService {
 
             Map map = new HashMap<>();
             map.put("end", endTime);
-            Integer totalUser = userMapper.sumByMap(map);
+            Integer totalUser = userMapper.countByMap(map);
             if (totalUser == null) {
                 totalUser = 0;
             }
             totalUserList.add(totalUser);
             map.put("begin", beginTime);
-            Integer newUser = userMapper.sumByMap(map);
+            Integer newUser = userMapper.countByMap(map);
             if (newUser == null) {
                 newUser = 0;
             }

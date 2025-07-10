@@ -29,5 +29,5 @@ public interface UserMapper {
      * @param map
      * @return
      */
-    Integer sumByMap(Map map);
+    Integer countByMap(Map map);
 }
